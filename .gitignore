@@ -370,3 +370,12 @@ scripts/node_modules/
 
 # Claude Code projektdokumentation (lokal, delas ej)
 .claude/settings.local.json
+
+# Standard nivå 1 (G2): hemligheter, byggfiler och databaser
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.db
+*.sqlite
+*.sqlite3

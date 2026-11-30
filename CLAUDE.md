@@ -2,7 +2,7 @@
 
 ## Börja här (läs innan du gör något annat)
 
-1. Läs [`DEVLOG.md`](DEVLOG.md) – visar vad som gjorts, av vem och vad som är nästa steg
+1. Läs [`docs/SESSION_HISTORY.md`](docs/SESSION_HISTORY.md) – visar vad som gjorts, av vem och vad som är nästa steg
 2. Skapa alltid en ny branch innan du gör ändringar – `main` är skyddad
 3. Alla ändringar går via Pull Request
 
@@ -40,7 +40,7 @@ SharpRunner/
 │   └── screenshot.js   # Puppeteer screenshot-verktyg
 ├── .githooks/
 │   └── post-commit     # Tar automatiska screenshots vid visuella commits
-├── DEVLOG.md           # Delad utvecklingsdagbok ← läs denna
+├── docs/SESSION_HISTORY.md           # Delad utvecklingsdagbok ← läs denna
 └── CLAUDE.md           # Denna fil
 ```
 
@@ -88,4 +88,4 @@ git config core.hooksPath .githooks   # aktivera git-hook
 
 ## Sessionsslut
 
-Uppdatera `DEVLOG.md` med vad du gjort – datum, vad, viktiga beslut, nästa steg.
+Uppdatera `docs/SESSION_HISTORY.md` med vad du gjort – datum, vad, viktiga beslut, nästa steg.
