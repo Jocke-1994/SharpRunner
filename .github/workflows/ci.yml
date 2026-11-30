@@ -1,0 +1,40 @@
+name: CI
+
+# Körs på varje PR mot main och efter varje merge. Inget paths-filter,
+# så checken "CI klar" rapporterar alltid och ingen PR fastnar.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build
+        run: dotnet build SharpRunner.csproj --configuration Release
+
+  # Grinden. Det är den här checken rulesetet "Skydda main" kräver.
+  # if: always() = kör alltid, även om ett jobb ovan failade. Annars skulle
+  # grinden hoppas över och en överhoppad check släppa igenom trasig kod.
+  klar:
+    name: CI klar
+    needs: [build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kolla att inget jobb failade
+        env:
+          RESULTAT: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Resultat: $RESULTAT"
+          if [[ "$RESULTAT" == *failure* || "$RESULTAT" == *cancelled* ]]; then
+            echo "Något jobb failade, PR:en får inte mergas."
+            exit 1
+          fi
