@@ -1,153 +1,97 @@
 # SharpRunner
 
-Ett webbläsarbaserat arkadspel där du navigerar en karaktär längs dynamiskt genererade banor genom att tajma svängar i rätt ögonblick. För tidigt eller för sent – och du kraschar.
+[![CI](https://github.com/Jocke-1994/SharpRunner/actions/workflows/ci.yml/badge.svg)](https://github.com/Jocke-1994/SharpRunner/actions/workflows/ci.yml)
 
-🎮 **Spela direkt:** https://jocke-1994.github.io/SharpRunner/
+**A browser arcade game where you steer along generated tracks by timing your turns. Too early or too late, and you crash.**
 
----
+**Play now:** [jocke-1994.github.io/SharpRunner](https://jocke-1994.github.io/SharpRunner/)
 
-## Om spelet
+<p align="center">
+  <img src="docs/images/menu.png" width="640" alt="SharpRunner main menu with buttons for start, tutorial, statistics, settings, about, support and log in, and a Swedish/English language switch.">
+</p>
 
-SharpRunner innehåller ~95 nivåer fördelade på 8 svårighetsgrader, från nybörjarvänliga lätta banor till extremt krävande Brutal-banor. Varje svårighetsgrad har sin egen spelmekanik, visuella stil och färg.
+## About the game
 
-| Svårighetsgrad | Banor | Hastighet | Särskilt |
-|---|---|---|---|
-| Easy | 15 | 180 px/s | Nybörjarvänlig |
-| Medium | 15 | 400 px/s | |
-| Obstacle | 15 | 420 px/s | Hoppmekanik – undvik hinder |
-| Dynamic | 10 | 450 px/s | Mjuka kurvade banor |
-| Mindflip | 10 | 500 px/s | Plötsliga 180°-svängar |
-| Tricky | 10 | 420 px/s | Handgjorda mönster |
-| Hard | 10 | 580 px/s | Inga guidecirklar |
-| Brutal | 10 | 750 px/s | Extremsvår |
+About 95 levels across 8 difficulty tiers, from friendly Easy tracks to Brutal. Each tier has its own mechanics, look and colour.
 
----
-
-## Funktioner
-
-- **Tutorial** – steg-för-steg-guide för nya spelare
-- **Statistik** – win streak, bästa streak, dödsfall, per-nivå-historik
-- **Anpassning** – 9 skinfärger, hastighetsglidare (50–150%), dimma (fog of war)
-- **Ljud** – syntetiserade effekter via Web Audio API
-- **Mobilstöd** – fungerar på pekskärmar
-- **Tvåspråkigt** – svenska och engelska
-- **Support** – inbyggt formulär för buggrapporter och feedback
-
----
-
-## Teknikstack
-
-| Teknik | Användning |
-|---|---|
-| JavaScript (Vanilla) | Spelmotor, fysik, rendering, ljud, statistik |
-| HTML / CSS | Struktur och layout |
-| Web Audio API | Syntetiserade ljudeffekter |
-| Canvas API | Spelrendering med interpolation |
-| localStorage | Spelardata, inställningar, statistik |
-| C# / .NET | Projektinfrastruktur |
-
----
-
-## Projektstruktur
-
-```
-SharpRunner/
-├── index.html          # HTML-struktur
-├── css/
-│   └── style.css       # All CSS
-├── js/
-│   ├── constants.js    # Ikoner, texter, skins
-│   ├── audio.js        # Ljud (Web Audio API)
-│   ├── settings.js     # Inställningar och localStorage
-│   ├── levels.js       # Bangenerering och nivåer
-│   ├── particles.js    # Partikelsystem
-│   ├── ui.js           # Menyer och skärmar
-│   ├── game.js         # Spelflöde (start, fail, win)
-│   ├── physics.js      # Fysik och kollision
-│   ├── render.js       # Canvas-rendering
-│   ├── main.js         # Game loop och event listeners
-│   └── support.js      # Support-formulär
-└── scripts/
-    └── screenshot.js   # Automatiskt screenshot-verktyg
-```
-
----
-
-## Kom igång lokalt
-
-```bash
-git clone https://github.com/Jocke-1994/SharpRunner.git
-cd SharpRunner
-```
-
-Öppna `index.html` i en modern webbläsare – inget byggsystem behövs.
-
----
-
-## Bidra
-
-1. Skapa en branch: `git checkout -b namn-på-feature`
-2. Gör dina ändringar och committa
-3. Pusha och skapa en Pull Request mot `main`
-
-> `main` är skyddad – all kod måste gå via Pull Request.
-
----
-
----
-
-# SharpRunner (English)
-
-A browser-based arcade game where you navigate a character along dynamically generated tracks by timing your turns at the right moment. Too early or too late – and you crash.
-
-🎮 **Play now:** https://jocke-1994.github.io/SharpRunner/
-
----
-
-## About the Game
-
-SharpRunner features ~95 levels across 8 difficulty tiers, from beginner-friendly Easy tracks to the extreme challenge of Brutal. Each difficulty has its own mechanics, visual style, and color.
-
-| Difficulty | Levels | Speed | Special |
-|---|---|---|---|
+| Difficulty | Levels | Speed | What's special |
+|:---|---:|---:|:---|
 | Easy | 15 | 180 px/s | Beginner friendly |
 | Medium | 15 | 400 px/s | |
-| Obstacle | 15 | 420 px/s | Jump mechanic – avoid obstacles |
-| Dynamic | 10 | 450 px/s | Smooth curved tracks |
+| Obstacle | 15 | 420 px/s | Jump over obstacles |
+| Dynamic | 10 | 450 px/s | Smooth, curved tracks |
 | Mindflip | 10 | 500 px/s | Sudden 180° turns |
-| Tricky | 10 | 420 px/s | Handcrafted patterns |
+| Tricky | 10 | 420 px/s | Hand-made patterns |
 | Hard | 10 | 580 px/s | No guide circles |
 | Brutal | 10 | 750 px/s | Extremely hard |
 
----
+<p align="center">
+  <img src="docs/images/track-dynamic.png" width="420" alt="A Dynamic level: a winding magenta track with guide circles at every turn.">
+  <img src="docs/images/track-obstacle.png" width="420" alt="An Obstacle level: a straight white track with yellow obstacles to jump over.">
+</p>
 
 ## Features
 
-- **Tutorial** – step-by-step guide for new players
-- **Statistics** – win streak, best streak, deaths, per-level history
-- **Customization** – 9 skin colors, speed slider (50–150%), fog of war
-- **Sound** – synthesized effects via Web Audio API
-- **Mobile support** – works on touchscreens
-- **Bilingual** – Swedish and English
-- **Support** – built-in form for bug reports and feedback
+- **Tutorial** that walks new players through the controls step by step.
+- **Statistics:** win streak, best streak, deaths and history per level.
+- **Customisation:** 9 skin colours, a speed slider from 50 to 150 %, and fog of war.
+- **Sound** synthesised in the browser with the Web Audio API.
+- **Touch support,** so it plays on phones and tablets.
+- **Swedish and English,** switchable from the menu.
+- **Support form** for bug reports and feedback.
 
----
+## Tech stack
 
-## Getting Started
+| Part | Technology |
+|:---|:---|
+| **Game engine** | Vanilla JavaScript: game loop, physics, collision, particles |
+| **Rendering** | Canvas API, with interpolation for smooth movement |
+| **Sound** | Web Audio API |
+| **Storage** | `localStorage` for settings and statistics |
+| **Tooling** | Puppeteer script and a git hook that take screenshots after visual commits |
+| **Hosting** | GitHub Pages, with CI in GitHub Actions |
+
+There is no framework and no build step.
+
+## Run locally
 
 ```bash
 git clone https://github.com/Jocke-1994/SharpRunner.git
 cd SharpRunner
 ```
 
-Open `index.html` in a modern browser – no build system required.
+Open `index.html` in a modern browser.
 
----
+## Structure
+
+```
+SharpRunner/
+├── index.html
+├── css/style.css
+├── js/
+│   ├── constants.js   texts in both languages, skins
+│   ├── audio.js       sound effects
+│   ├── settings.js    settings and localStorage
+│   ├── levels.js      track generation and levels
+│   ├── particles.js   particle system
+│   ├── ui.js          menus and screens
+│   ├── game.js        start, fail and win
+│   ├── physics.js     physics and collision
+│   ├── render.js      canvas rendering
+│   ├── main.js        game loop and input
+│   └── support.js     support form
+└── scripts/
+    └── screenshot.js  automatic screenshots
+```
+
+## Team
+
+Built by Joakim Rehn ([@Jocke-1994](https://github.com/Jocke-1994)) and Bozhidar Ivanov ([@b1-loop](https://github.com/b1-loop)).
 
 ## Contributing
 
-1. Create a branch: `git checkout -b feature-name`
-2. Make your changes and commit
-3. Push and open a Pull Request against `main`
+`main` is protected, so all changes go through a pull request:
 
-> `main` is protected – all code must go through a Pull Request.
+1. Create a branch: `git checkout -b feature-name`
+2. Commit your changes
+3. Push and open a pull request against `main`
